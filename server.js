@@ -7,14 +7,19 @@ const app = express();
 
 connectDB();
 
-app.use(cors());
+app.use(cors({
+    origin: '*', 
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], 
+    allowedHeaders: ['Content-Type', 'x-auth-token'] 
+}));
+
 app.use(express.json());
 
-app.use('/api/auth', require('./src/routes/authRoutes'));
+app.use('/api/auth', require('./src/routes/authRoutes')); 
 app.use('/api/pets', require('./src/routes/petRoutes'));
 
 app.get('/', (req, res) => {
-    res.send('🚀 API Patrulha Animal Rodando!');
+    res.send('🚀 API Patrulha Animal Rodando com CORS Liberado!');
 });
 
 const PORT = process.env.PORT || 3000;
